@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Story Books</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for a nice font and dark theme --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#f97316', // Orange-600 for Adventure accent
+                        'secondary': '#1f2937', // Gray-800 for card backgrounds
+                        'accent': '#fcd34d', // Amber-300
+                        'bg-dark': '#030712', // Darkest background
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #030712; 
+            color: #f9fafb; 
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        .card-hover-effect {
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -5px rgba(249, 115, 22, 0.4); 
+            border-color: #fb923c; 
+        }
+    </style>
+</head>
+<body>
+
+
+    <script>
+        const adventureBooks = [
+            { 
+                title: "Robinson Crusoe", 
+                author: "Daniel Defoe", 
+                image: "robinson.jpg", 
+                pdf: "https://www.ssgopalganj.in/online/E-Books/CLASS%20IX/ROBINSON%20CRUSOE%20BY%20DANIEL%20DEFOEW.pdf" 
+            },
+            { 
+                title: "Treasure Island", 
+                author: "Robert Louis Stevenson", 
+                image: "treasureisland.jpeg", 
+                pdf: "https://www1.udel.edu/LLL/language/deutsch/handouts/summer_2015/Schatzinsel_E.pdf" 
+            },
+            { 
+                title: "The Call Of The Wild", 
+                author: "Jack London", 
+                image: "callofwild.jpg", 
+                pdf: "https://archive.org/download/callofthewild00lond/callofthewild00lond.pdf" 
+            },
+            { 
+                title: "The Diary Of A Young Girl", 
+                author: "Anne Frank", 
+                image: "annefrank.jpg", 
+                pdf: "https://cbseacademic.nic.in/web_material/doc/novels/3_The%20Diary%20of%20a%20Young%20Girl.pdf" 
+            },
+        ];
+
+        function generateBookCards() {
+            return adventureBooks.map(book => `
+                <div class="bg-secondary rounded-xl overflow-hidden shadow-lg border border-gray-700 card-hover-effect">
+                    <img src="${book.image}" alt="${book.title} cover" class="w-full h-60 object-cover border-b border-gray-700" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/150x225/f97316/ffffff?text=${encodeURIComponent(book.title)}';">
+                    <div class="p-5 flex flex-col items-center text-center">
+                        <h3 class="text-xl font-bold text-white mb-1">${book.title}</h3>
+                        <p class="text-sm text-gray-400 mb-4">By ${book.author}</p>
+                        <a href="${book.pdf}" target="_blank" class="w-full inline-block bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300 transform hover:scale-105 shadow-md">
+                            Read PDF
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+
+    <!-- Main Application Container --><div class="max-w-7xl mx-auto p-4 sm:p-8">
+
+        <!-- Header --><header class="py-6 border-b border-gray-700 mb-8 flex justify-between items-center">
+            <a href="index.html" class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent cursor-pointer">
+                The Storyteller's Vault
+            </a>
+            <nav class="flex space-x-6 text-lg font-medium">
+                <a href="index.html" class="text-white hover:text-primary transition duration-200">Home</a>
+            </nav>
+        </header>
+        
+        <!-- Content Area --><main>
+            <a href="index.html" class="inline-flex items-center text-primary hover:text-accent transition duration-200 mb-8 font-medium">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Genres
+            </a>
+
+            <h2 class="text-5xl font-extrabold text-white mb-4 border-b pb-2 border-primary">
+                Adventure Stories
+            </h2>
+            <p class="text-xl text-gray-400 mb-10">
+                Embark on thrilling quests, explore uncharted territories, and discover hidden treasures.
+            </p>
+
+            <div id="adventure-book-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('adventure-book-list').innerHTML = generateBookCards();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Storybook Vault - Horror</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for a nice font and dark theme --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#0f766e', // Teal-600 for main accents
+                        'secondary': '#1f2937', // Gray-800 for card backgrounds
+                        'accent': '#fcd34d', // Amber-300
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Apply the consistent dark theme */
+        body {
+            background-color: #030712; /* Gray-900 equivalent */
+            color: #f9fafb; /* Gray-50 equivalent */
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Hover effect for book cards */
+        .card-hover-effect {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            background-color: #111827;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Application Container --><div id="app" class="max-w-7xl mx-auto p-4 sm:p-8">
+
+        <!-- Header with Back Link (Direct Hyperlink to index.html) --><header class="py-6 border-b border-gray-700 mb-8 flex justify-between items-center">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800">
+                Horror Collection
+            </h1>
+            <a href="index.html" class="inline-flex items-center text-primary hover:text-accent transition duration-200 font-medium">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Genres
+            </a>
+        </header>
+        
+        <!-- Main Content Area: Horror Book Listings --><main id="app-content">
+            <div class="py-4">
+                
+                <h2 class="text-2xl font-bold text-red-500 mb-6">Enter If You Dare...</h2>
+                
+                <!-- Book Grid Container -->
+                <div id="book-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                    <!-- Book Cards will be injected here by JavaScript -->
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        const horrorBooks = [
+            { title: "Night Horrors: The Wicked Dead", author: "Benjamin Baugh", cover: "nighthorror.jpg", pdf: "http://www.thelibraryofmyth.com/uploads/5/8/1/6/58166339/vampire_the_requiem_-_night_horrors_-_the_wicked_dead.pdf" },
+            { title: "The Canterville Ghost", author: "Oscar Wilde", cover: "horror.jpeg", pdf: "https://old.pf.jcu.cz/stru/katedry/aj/doc/sukdolova/ual-wilde_ghost.pdf" }, 
+            { title: "Dracula", author: "Bram Stoker", cover: "dracula.jpeg", pdf: "https://www.bramstoker.org/pdf/novels/05dracula.pdf" },
+            { title: "The Exorcist", author: "William Peter Blatty", cover: "exorcist.jpg", pdf: "http://www.geocities.ws/thebookstore/the%20exorcist.pdf" },
+            { title: "Frankenstein", author: "Mary Shelley", cover: "frankenstein.jpg", pdf: "https://www.coreknowledge.org/wp-content/uploads/2023/08/CC_Frankenstein_Reader_W1.pdf" },
+            { title: "The Graveyard Department", author: "Mariko Koike", cover: "graveyard.jpeg", pdf: "thegraveyardapartment.pdf" },
+        ];
+
+        function renderHorrorPage() {
+            const bookGrid = document.getElementById('book-grid');
+            
+            const bookCards = horrorBooks.map(book => `
+                <div class="bg-secondary p-4 rounded-xl shadow-lg border border-red-700/50 card-hover-effect flex flex-col items-center text-center">
+                    <img src="${book.cover}" 
+                         alt="${book.title} Cover" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/100x150/888/fff?text=No+Cover';"
+                         class="w-24 h-36 object-cover rounded-md mb-4 shadow-lg border-2 border-primary/50">
+                    <h3 class="text-lg font-bold text-white mb-1">${book.title}</h3>
+                    <p class="text-sm text-gray-400 italic mb-3">by ${book.author}</p>
+                    <a href="${book.pdf}" target="_blank" class="w-full mt-auto bg-primary text-white py-2 px-4 rounded-lg font-semibold hover:bg-teal-700 transition duration-200 shadow-md">
+                        Read PDF &rarr;
+                    </a>
+                </div>
+            `).join('');
+
+            bookGrid.innerHTML = bookCards;
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHorrorPage();
+        });
+    </script>
+</body>
+</html>

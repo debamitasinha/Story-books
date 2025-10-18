@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Storybook Vault - Home</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for a nice font and dark theme --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#0f766e', 
+                        'secondary': '#1f2937', 
+                        'accent': '#fcd34d', 
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+      
+        body {
+            background-color: #030712; 
+            color: #f9fafb; 
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        .card-hover-effect {
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+            background-color: #111827;
+        }
+
+        .genre-link-style {
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+            position: relative; 
+            z-index: 10;
+        }
+        .genre-link-style:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Application Container --><div id="app" class="max-w-7xl mx-auto p-4 sm:p-8">
+
+        <!-- Header (Always visible) --><header class="py-6 border-b border-gray-700 mb-8 flex justify-between items-center">
+            <h1 id="home-link" class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent cursor-pointer" onclick="window.location.reload();">
+                The Storyteller's Vault
+            </h1>
+            <!-- Genre Links for easy navigation (Desktop/Tablet) -->
+            <nav class="hidden md:flex space-x-6 text-lg font-medium">
+                <a href="horror.html" class="hover:text-primary transition duration-200">Horror</a>
+                <a href="romance.html" class="hover:text-primary transition duration-200">Romance</a>
+                <a href="mystery.html" class="hover:text-primary transition duration-200">Mystery</a>
+                <a href="adventure.html" class="hover:text-primary transition duration-200">Adventure</a>
+            </nav>
+        </header>
+        
+        <!-- Main Content Area (Title Page) --><main id="app-content">
+            <section class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 py-8 sm:py-12">
+                
+                <!-- LEFT COLUMN: Genre Links --><div class="lg:col-span-2 space-y-4 relative z-20">
+                    <h2 class="text-2xl font-bold text-primary mb-4 hidden lg:block">Browse By Genre</h2>
+                    
+                    <!-- HYPERLINK for HORROR -->
+                    <a href="horror.html"
+                        class="genre-link-style w-full flex items-center p-3 rounded-xl shadow-md border bg-red-800/50 border-red-700 
+                                text-left focus:outline-none focus:ring-2 focus:ring-primary">
+                        
+                        <div class="flex-shrink-0 w-16 h-16 bg-white/10 rounded-lg mr-4 flex items-center justify-center border border-white/20">
+                            <span class="text-xl text-accent font-bold">H</span>
+                        </div>
+
+                        <div>
+                            <p class="text-lg font-bold text-white">Horror</p>
+                            <p class="text-sm text-gray-400">Enter if you dare &rarr;</p>
+                        </div>
+                    </a>
+
+                    <!-- HYPERLINK for ROMANCE -->
+                    <a href="romance.html"
+                        class="genre-link-style w-full flex items-center p-3 rounded-xl shadow-md border bg-pink-800/50 border-pink-700 
+                                text-left card-hover-effect focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer">
+                        <div class="flex-shrink-0 w-16 h-16 bg-white/10 rounded-lg mr-4 flex items-center justify-center border border-white/20">
+                            <span class="text-xl text-accent font-bold">R</span>
+                        </div>
+                        <div>
+                            <p class="text-lg font-bold text-white">Romance</p>
+                            <p class="text-sm text-gray-400">Find your next love story &rarr;</p>
+                        </div>
+                    </a>
+                    
+                    <!-- HYPERLINK for MYSTERY -->
+                    <a href="mystery.html"
+                        class="genre-link-style w-full flex items-center p-3 rounded-xl shadow-md border bg-lime-800/50 border-lime-700 
+                                text-left card-hover-effect focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer">
+                        <div class="flex-shrink-0 w-16 h-16 bg-white/10 rounded-lg mr-4 flex items-center justify-center border border-white/20">
+                            <span class="text-xl text-accent font-bold">M</span>
+                        </div>
+                        <div>
+                            <p class="text-lg font-bold text-white">Mystery</p>
+                            <p class="text-sm text-gray-400">Unravel the truth &rarr;</p>
+                        </div>
+                    </a>
+
+                    <!-- HYPERLINK for ADVENTURE -->
+                    <a href="adventure.html"
+                        class="genre-link-style w-full flex items-center p-3 rounded-xl shadow-md border bg-amber-800/50 border-amber-700 
+                                text-left card-hover-effect focus:outline-none focus:ring-2 focus:ring-primary">
+                        <div class="flex-shrink-0 w-16 h-16 bg-white/10 rounded-lg mr-4 flex items-center justify-center border border-white/20">
+                            <span class="text-xl text-accent font-bold">A</span>
+                        </div>
+                        <div>
+                            <p class="text-lg font-bold text-white">Adventure</p>
+                            <p class="text-sm text-gray-400">Embark on a new journey &rarr;</p>
+                        </div>
+                    </a>
+                    <!-- End of Genre Links -->
+                </div>
+
+                <!-- RIGHT COLUMN: Hero Visual --><div class="lg:col-span-3 bg-secondary rounded-2xl p-6 md:p-10 shadow-2xl border border-gray-700 
+                            flex flex-col justify-center items-center h-96 lg:h-full min-h-[400px] overflow-hidden">
+                    
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4 text-center">
+                        Featured Story Books
+                    </h2>
+                    <p class="text-lg text-gray-400 mb-6 text-center max-w-md">
+                        Your gateway to thousands of gripping tales across all genres.
+                    </p>
+                    
+                    <!-- Visual element updated for horizontal arrangement using Flexbox -->
+                    <div class="flex items-center justify-center space-x-4 h-40">
+                        <!-- Image 1: Ruskin Bond Books -->
+                        <img src="ruskin bond.jpg" 
+                             alt="Ruskin Bond Books"
+                             class="object-cover rounded-lg shadow-xl" 
+                             style="height: 180px; width: 150px;"
+                             onerror="this.onerror=null;this.src='https://placehold.co/80x120/555/fff?text=R+Bond';">
+                        
+
+                        <!-- Image 2: Agatha Christie Books -->
+                        <img src="agatha.jpeg" 
+                             alt="Agatha Christie Books" 
+                             class="object-cover rounded-lg shadow-xl" 
+                             style="height: 180px; width: 150px;"
+                             onerror="this.onerror=null;this.src='https://placehold.co/80x120/555/fff?text=A+Christie';">
+
+	<!-- Image 3: durjoy datta Books -->
+                        <img src="durjoy.jpeg" 
+                             alt="Durjoy Datta Books" 
+                             class="object-cover rounded-lg shadow-xl" 
+                             style="height: 180px; width: 150px;"
+                             onerror="this.onerror=null;this.src='https://placehold.co/80x120/555/fff?text=A+Christie';">
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+        });
+    </script>
+</body>
+</html>
